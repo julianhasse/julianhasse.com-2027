@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labcorp Enhanced Reporting — Julian Hasse</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="description" content="Labcorp Enhanced Reporting — UX case study by Julian Hasse covering laboratory report redesign, data visualization, design systems, and WCAG 2.1 accessibility.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header case-header">
+    <div class="header-inner">
+      <a class="case-back" href="../index.html#projects">← julianhasse.com</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page case-page">
+    <main>
+      <article>
+        <header class="case-intro">
+          <p class="case-kicker">Case Study · Labcorp · Delivered Oct 2020</p>
+          <h1 class="intro-heading">Labcorp Enhanced Reporting</h1>
+          <p class="case-lead">
+            Redesigning legacy laboratory reports to improve readability, accessibility, brand consistency, and trend analysis for physicians and patients.
+          </p>
+
+          <dl class="case-meta-grid">
+            <div>
+              <dt>Client</dt>
+              <dd>Labcorp</dd>
+            </div>
+            <div>
+              <dt>My Role</dt>
+              <dd>Senior UX Designer — UI/UX, Research, Design System &amp; Data Viz</dd>
+            </div>
+            <div>
+              <dt>Key People</dt>
+              <dd>Adam H. Schechter (CEO), Donna Carter (PM), Kari Fellers (Design Lead)</dd>
+            </div>
+            <div>
+              <dt>Delivery Date</dt>
+              <dd>Oct 2020</dd>
+            </div>
+          </dl>
+
+          <div class="case-logo-pair">
+            <img src="images/enhanced-reporting/01-labcorp-logo.webp" alt="Labcorp logo" width="922" height="432">
+          </div>
+        </header>
+
+        <section class="case-section">
+          <h2>About the Client</h2>
+          <p>
+            <strong>Labcorp</strong> — Headquarters: Burlington, NC · Founded: 1978.
+          </p>
+          <p>
+            Labcorp is a global leader of innovative and comprehensive laboratory services that helps doctors, hospitals, pharmaceutical companies, researchers and patients make clear and confident decisions.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>The Brand</h2>
+          <div class="case-swatches">
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#3A5CE9;" aria-hidden="true"></span>
+              <div>
+                <div class="swatch-code">#3A5CE9</div>
+                <div class="swatch-name">Primary</div>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#2998E3;" aria-hidden="true"></span>
+              <div>
+                <div class="swatch-code">#2998E3</div>
+                <div class="swatch-name">Secondary</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>The Challenge</h2>
+          <p>
+            Legacy laboratory reports at Labcorp faced several issues, including poor readability, inconsistent design, and limited accessibility. These factors hindered physicians’ ability to quickly interpret results and identify critical trends.
+          </p>
+          <ul class="case-list">
+            <li>Visually not appealing</li>
+            <li>Technically outdated (fax transmission)</li>
+            <li>Not accessible (failed AA and AAA) in critical areas</li>
+            <li>Information Architecture was poorly managed</li>
+            <li>Lab results hard to read/understand (inconsistent CPT codes, internal codes)</li>
+            <li>No supporting visualizations</li>
+          </ul>
+          <p><strong>My proposal was to redesign the lab reports to:</strong></p>
+          <ul class="case-list">
+            <li>Improve readability and accessibility.</li>
+            <li>Introduce data visualizations for key metrics.</li>
+            <li>Enable trend analysis for lab results over time.</li>
+            <li>Establish a consistent design system aligned with Labcorp branding.</li>
+            <li>Ensure the reports meet accessibility standards for downloadable PDFs.</li>
+          </ul>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/02-legacy-report.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/02-legacy-report.webp" alt="Legacy Labcorp patient report before redesign" width="1600" height="2070" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Legacy Reports — dense monospace layout with no hierarchy or visualizations. <span class="case-scroll-note">Click image to view full resolution ↗</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section">
+          <h2>Research &amp; Insights</h2>
+          <p><strong>Stakeholder Interviews</strong> — Conversations with physicians and internal teams revealed:</p>
+          <ul class="case-list">
+            <li>A preference for concise, visually intuitive designs.</li>
+            <li>Frustration with inconsistent layouts and the inability to identify trends in test results.</li>
+            <li>A need for accessible formats to accommodate diverse user needs.</li>
+          </ul>
+
+          <p><strong>Competitive Analysis</strong> — An analysis of reports from other healthcare providers highlighted opportunities to integrate modern design practices, including:</p>
+          <ul class="case-list">
+            <li>Clear hierarchies in data presentation.</li>
+            <li>Use of charts and graphs to convey trends.</li>
+            <li>Simple, accessible color palettes and typography.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>The Solution &amp; Design Process</h2>
+          <p><strong>The redesigned reports include:</strong></p>
+          <ul class="case-list">
+            <li><strong>Improved Readability:</strong> Clear headings, structured layouts, and ample white space.</li>
+            <li><strong>Data Visualizations:</strong> Visual aids such as trending analytes and summary charts for quick insights.</li>
+            <li><strong>Brand Consistency:</strong> Aligned with Labcorp’s identity for a professional look and feel.</li>
+            <li><strong>Enhanced Accessibility:</strong> Fully compliant downloadable PDFs for all users.</li>
+          </ul>
+
+          <p><strong>Process:</strong></p>
+          <ol class="case-list">
+            <li><strong>Information Architecture:</strong> Reorganized content to prioritize essential information, ensuring physicians could access critical data (e.g., abnormal results) at a glance.</li>
+            <li><strong>Data Visualization:</strong> Designed intuitive line graphs (to show test result trends over time) and bar charts (for comparing ranges of values).</li>
+            <li><strong>Design System Development:</strong> Built a comprehensive design system featuring Labcorp’s branded colors and typography, consistent spacing, alignment, iconography, and templates for seamless updates to future reports.</li>
+            <li><strong>Accessibility Enhancements:</strong> Ensured PDFs adhered to WCAG 2.1 standards with structured headings for screen readers, high-contrast colors for readability, and alternative text for visual elements.</li>
+          </ol>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/03-after-redesign.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/03-after-redesign.webp" alt="Redesigned Labcorp patient report with clear typography, hierarchy, and color-coded flags" width="1600" height="2070" loading="lazy">
+              </div>
+            </a>
+            <figcaption>After Redesign — structured sections, clear typography, and scannable result flags. <span class="case-scroll-note">Click image to view full resolution ↗</span></figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/04-report-annotations.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/04-report-annotations.webp" alt="Annotated header specification showing typography, padding, spacing, age format, and horizontal rules" width="1600" height="810" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Design system specification for the report header (typography, spacing, margins, and rules). <span class="case-scroll-note">Click image to view full resolution ↗</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section">
+          <h2>Data Visualizations</h2>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/05-data-visualizations.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/05-data-visualizations.webp" alt="Labcorp enhanced report page with Hemoglobin A1c, Glucose, AST, ALT, Alkaline Phosphatase, and combo charts" width="1600" height="2070" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Historical trend charts and combo summaries for key analytes. <span class="case-scroll-note">Click image to view full resolution ↗</span></figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/06-chart-anatomy.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/06-chart-anatomy.webp" alt="Anatomy of a Lab Result Trending Chart showing test label, solid spines, reference intervals, critical/out-of-range states, and superscript legends" width="1600" height="1882" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Anatomy of a Lab Result Trending Chart — standardized states, reference intervals, and clinical annotations.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section">
+          <h2>The Outcome &amp; Marketing Launch</h2>
+          <ul class="case-list">
+            <li><strong>Positive Feedback:</strong> Overwhelmingly favorable responses from physicians, citing ease of use and better trend analysis.</li>
+            <li><strong>Improved Efficiency:</strong> Reduced time needed to interpret test results.</li>
+            <li><strong>Scalability:</strong> The design system simplifies updates and new report creation.</li>
+          </ul>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/07-marketing-mvp.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/07-marketing-mvp.webp" alt="Labcorp Marketing sheet introducing Enhanced Lab Test Reporting" width="1600" height="2070" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Labcorp Marketing | Launching MVP — Introducing Enhanced Lab Test Reporting.</figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/08-ux-metrics.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/08-ux-metrics.webp" alt="Metrics: 1.2M accessions per day, 450,000+ reports downloaded per day, 40% increase in user adoption, 500M transactions nationwide" width="1600" height="324" loading="lazy">
+              </div>
+            </a>
+            <figcaption>Scale and adoption metrics: 1.2M accessions/day, 450,000+ reports downloaded/day, 40% increase in user adoption, 500M transactions nationwide.</figcaption>
+          </figure>
+
+          <figure class="case-figure">
+            <a href="images/enhanced-reporting/09-donna-carter-quote.webp" target="_blank" rel="noopener noreferrer">
+              <div class="case-media-frame">
+                <img src="images/enhanced-reporting/09-donna-carter-quote.webp" alt="Quote from Donna Carter, VP of Marketing at Labcorp: Pat on the back, Julian, for your work on Labcorp report redesign!" width="1574" height="368" loading="lazy">
+              </div>
+            </a>
+          </figure>
+
+          <h3 style="font-size:0.875rem;font-weight:600;margin:1.75rem 0 0.5rem;">UX Metrics</h3>
+          <ul class="case-list">
+            <li><strong>Quantitative Metrics:</strong> Numerical data that provide insights into user behavior and interactions with your product—for example, how long users spend on your site or app.</li>
+            <li><strong>Attitudinal Metrics:</strong> Capture how users feel about your product. Surveys and interviews can help you measure these metrics.</li>
+          </ul>
+
+          <h3 style="font-size:0.875rem;font-weight:600;margin:1.75rem 0 0.5rem;">Reflection</h3>
+          <p>
+            This project underscored the importance of balancing usability and technical constraints in healthcare design. The success of the redesign demonstrates how thoughtful UX can enhance the value of essential tools for medical professionals.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2027 Julian Hasse</span>
+        <span class="sep">·</span>
+        <a href="../index.html#projects">back to projects</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

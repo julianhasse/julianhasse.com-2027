@@ -1,0 +1,30 @@
+[
+  {
+    "title": "IRS Direct File",
+    "meta": "U.S. Digital Service · 2022–2024",
+    "summary": "Product and service design with the U.S. Digital Service to simplify free, direct federal tax filing for the public.",
+    "url": "projects/irs-direct-file.html",
+    "locked": false
+  },
+  {
+    "title": "Enhanced Reporting",
+    "meta": "Labcorp · Oct 2020",
+    "summary": "UX and product design for enhanced clinical reporting workflows at Labcorp.",
+    "url": "projects/enhanced-reporting.html",
+    "locked": false
+  },
+  {
+    "title": "Verizon Style Guide for Mobile Apps",
+    "meta": "Verizon · 2018",
+    "summary": "Audited 500+ brand assets and built Verizon’s Mobile Design System, token architecture, iconography, and UI guidelines.",
+    "url": "projects/verizon-style-guide.html",
+    "locked": false
+  },
+  {
+    "title": "Vibe Coding My Own DNA",
+    "meta": "Substack · experiment",
+    "summary": "Exploring personal genomics by inspecting raw DNA data with AI-assisted coding tools.",
+    "url": "https://julianhasse.substack.com/p/vibe-coding-my-own-dna",
+    "locked": false
+  }
+]
