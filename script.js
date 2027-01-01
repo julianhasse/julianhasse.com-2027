@@ -57,6 +57,13 @@
   // Displayed if projects.json cannot be fetched (e.g., opened via file://).
   const FALLBACK_PROJECTS = [
     {
+      title: "AI-Native UI Components",
+      meta: "Design Systems · 24 Components",
+      summary: "Interactive catalog of 24 AI-native UI primitives—covering agent feedback, human-in-the-loop approvals, streaming chat, and structured data workflows.",
+      url: "projects/ai-native-ui-components.html",
+      locked: false
+    },
+    {
       title: "IRS Direct File",
       meta: "U.S. Digital Service · 2022–2024",
       summary: "Product and service design with the U.S. Digital Service to simplify free, direct federal tax filing for the public.",

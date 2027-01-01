@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Native UI Components — Julian Hasse</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="description" content="AI-Native UI Components — an interactive catalog of 24 AI interface primitives covering feedback states, human-in-the-loop controls, streaming chat, and structured data workflows.">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root {
+      --cat-measure: 1120px;
+      --surface: #ffffff;
+      --surface-muted: #f6f6f6;
+      --border-strong: #d4d4d4;
+      --accent: #0057b8;
+      --accent-soft: #eef4fc;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --orange: #c2410c;
+      --orange-soft: #ffedd5;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --radius-chip: 5px;
+      --radius-control: 6px;
+      --radius-card: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.025);
+      --shadow-raised: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --surface: #161616;
+        --surface-muted: #1d1d1d;
+        --border-strong: #363636;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --green: #4ade80;
+        --green-soft: rgba(34, 197, 94, 0.15);
+        --orange: #fb923c;
+        --orange-soft: rgba(249, 115, 22, 0.15);
+        --red: #f87171;
+        --red-soft: rgba(239, 68, 68, 0.15);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+        --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --surface: #161616;
+      --surface-muted: #1d1d1d;
+      --border-strong: #363636;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --orange: #fb923c;
+      --orange-soft: rgba(249, 115, 22, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+      --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .catalog-header .header-inner,
+    .catalog-page {
+      max-width: var(--cat-measure);
+    }
+
+    .catalog-intro {
+      max-width: var(--measure);
+      margin-bottom: 2rem;
+    }
+
+    .catalog-intro .intro-heading {
+      margin-bottom: 0.75rem;
+    }
+
+    .catalog-intro .case-lead {
+      margin-bottom: 1.5rem;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Keyframes */
+    @keyframes pixel-on {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes blink-cursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes bar-progress {
+      0% { width: 14%; }
+      50% { width: 82%; }
+      100% { width: 14%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Summary stats */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    /* Toolbar: search + filters */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--subtle);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .result-count {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Component Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .component-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .component-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-raised);
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .num {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: var(--radius-chip);
+      padding: 2px 7px;
+    }
+
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-chip);
+      padding: 2px 8px;
+    }
+
+    .component-card h2 {
+      margin: 7px 0 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Interactive Demo Stage */
+    .demo-stage {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: var(--surface-muted);
+      padding: 12px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--radius-chip);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mini-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .mini-btn:hover {
+      opacity: 0.88;
+    }
+
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 6px);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .pixel {
+      width: 6px;
+      height: 6px;
+      border-radius: 1.5px;
+      background: var(--accent);
+      animation: pixel-on 1.2s infinite ease-in-out;
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--subtle) 20%, var(--text) 50%, var(--subtle) 80%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 2.2s linear infinite;
+      font-weight: 500;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 6px;
+      height: 13px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink-cursor 0.9s steps(1) infinite;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      animation: bar-progress 3.4s ease-in-out infinite;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-orange { background: var(--orange); animation: pulse-dot 1.4s infinite; }
+    .dot-red { background: var(--red); }
+
+    .diff-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.74rem;
+      border: 1px solid transparent;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .diff-add { background: var(--green-soft); color: var(--green); }
+    .diff-rem { background: var(--red-soft); color: var(--red); text-decoration: line-through; }
+    .diff-row.off { opacity: 0.4; text-decoration: none; }
+
+    .tab-pill {
+      font-family: inherit;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .pill-status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .s-green { background: var(--green-soft); color: var(--green); }
+    .s-orange { background: var(--orange-soft); color: var(--orange); }
+    .s-red { background: var(--red-soft); color: var(--red); }
+
+    .section-block {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .section-block strong {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      margin-bottom: 3px;
+    }
+
+    .adaptation-note {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 9px 11px;
+      border-radius: 0 var(--radius-control) var(--radius-control) 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin-top: auto;
+    }
+
+    .adaptation-note strong {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .nav-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-right: 1px solid var(--border);
+      padding-right: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .nav-rail.collapsed span.nav-label {
+      display: none;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .empty-state button {
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header case-header catalog-header">
+    <div class="header-inner">
+      <a class="case-back" href="../index.html#projects">← julianhasse.com</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <div class="page catalog-page">
+    <main>
+      <header class="catalog-intro">
+        <h1 class="intro-heading">AI-Native UI Components</h1>
+        <p class="case-lead">
+          An interactive catalog of 24 AI-native interface primitives—spanning agent feedback, human-in-the-loop approvals, streaming chat, structured data review, and workspace navigation.
+        </p>
+      </header>
+
+      <section class="summary-strip" aria-label="Catalog overview">
+        <div class="stat-card">
+          <div class="stat-label">Total Components</div>
+          <div class="stat-value mono">24</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Interactive Demos</div>
+          <div class="stat-value">CSS Keyframes + Vanilla JS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Reduced Motion</div>
+          <div class="stat-value">WCAG Respectful</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Categories</div>
+          <div class="stat-value mono">6 Groups</div>
+        </div>
+      </section>
+
+      <div class="catalog-toolbar">
+        <div class="search-wrap">
+          <input id="search" class="search-input" type="search" placeholder="Search 24 components…" aria-label="Search components">
+        </div>
+        <span id="resultCount" class="result-count mono" aria-live="polite">24 of 24 components</span>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter components by category"></div>
+      <section class="catalog-grid" id="catalogGrid" aria-label="Component catalog"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2027 Julian Hasse</span>
+        <span class="sep">·</span>
+        <a href="../index.html#projects">back to projects</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../script.js" defer></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const components = [
+        {
+          num: "01",
+          name: "Loading State",
+          category: "Feedback & Status",
+          tagline: "Pixel-grid loader with shimmer and elapsed time.",
+          what: "Communicates active AI processing with a live elapsed timer and selectable motion presets (Drive, Dots, Orbit, Surfer).",
+          adaptation: "Swap preset copy for clinical or domain processing states (e.g., Analyzing panel results…).",
+          demoHtml: `
+            <div class="demo-row">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="pixel-grid" aria-hidden="true">
+                  ${Array.from({ length: 9 }, (_, i) => `<span class="pixel" style="animation-delay:${(i * 0.14).toFixed(2)}s"></span>`).join("")}
+                </div>
+                <span class="shimmer-text">Processing specimen…</span>
+              </div>
+              <span class="mono" id="loaderTimer" style="font-size:0.75rem;color:var(--subtle);">0.0s</span>
+            </div>`
+        },
+        {
+          num: "02",
+          name: "Thinking",
+          category: "Feedback & Status",
+          tagline: "Expandable traces — steps, reasoning, search, coding.",
+          what: "Collapses multi-step agent reasoning under a single duration header so users can audit how a conclusion was reached.",
+          adaptation: "Use for clinical decision support transparency showing which protocols or guidelines were consulted.",
+          demoHtml: `
+            <div class="demo-row">
+              <span style="font-weight:500;">Thought for 4 seconds</span>
+              <button class="mini-btn" type="button" data-action="toggle-trace">Expand</button>
+            </div>
+            <div class="trace" style="display:none;font-size:0.74rem;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);line-height:1.5;">
+              • Checked CBC reference ranges<br>
+              • Cross-referenced clinical protocol<br>
+              • Verified delta flag threshold
+            </div>`
+        },
+        {
+          num: "03",
+          name: "Streaming Text",
+          category: "Chat & Composer",
+          tagline: "Streamed answer with inline sources, actions, and follow-ups.",
+          what: "Renders token-by-token responses with clickable citation pills, action buttons, and suggested follow-up prompts.",
+          adaptation: "Map inline sources to peer-reviewed literature, regulatory inserts, or internal clinical protocol links.",
+          demoHtml: `
+            <div style="font-size:0.78rem;line-height:1.45;">
+              <span id="streamTarget">Panel results align with baseline</span><span class="cursor" aria-hidden="true"></span>
+            </div>
+            <div class="demo-row">
+              <span class="pill-status s-green">Protocol cited</span>
+              <button class="mini-btn" type="button" data-action="replay-stream">Replay stream</button>
+            </div>`
+        },
+        {
+          num: "04",
+          name: "Approval Card",
+          category: "Agent Controls",
+          tagline: "Human-in-the-loop questions the agent asks before acting.",
+          what: "Multi-step confirmation card (e.g., 1/3) with option chips, Skip, and Continue controls.",
+          adaptation: "Require clinician or reviewer sign-off before releasing flagged reports or urgent orders.",
+          demoHtml: `
+            <div id="approvalState" style="font-size:0.78rem;font-weight:500;">1/3 · Release flagged hematology note?</div>
+            <div class="demo-row">
+              <button class="mini-btn" type="button" data-action="approve" data-msg="Skipped · Held in queue">Skip</button>
+              <button class="mini-btn primary" type="button" data-action="approve" data-msg="Approved · Signed by reviewer">Approve</button>
+            </div>`
+        },
+        {
+          num: "05",
+          name: "Expired Approval",
+          category: "Agent Controls",
+          tagline: "An unanswered request lapses with one way forward.",
+          what: "Displays state badges (Waiting, Expired, Timed out, Failed, Approved) and a single recovery action ('Ask again').",
+          adaptation: "Apply to time-sensitive escalations or expiring authorization tokens.",
+          demoHtml: `
+            <div class="demo-row">
+              <span id="expLabel"><span class="status-dot dot-red"></span>Timed out at 2:41 PM</span>
+              <button class="mini-btn" type="button" data-action="re-request">Ask again</button>
+            </div>`
+        },
+        {
+          num: "06",
+          name: "Agent Ask",
+          category: "Agent Controls",
+          tagline: "The agent asks for one thing; the rest wait behind it.",
+          what: "Queues permission or integration requests sequentially so users handle one connection at a time.",
+          adaptation: "Use for EHR/LIS integration prompts or role-based permission requests.",
+          demoHtml: `
+            <div class="demo-row">
+              <span id="askQueue">Connect LIS Feed · <strong>2 queued</strong></span>
+              <button class="mini-btn primary" type="button" data-action="advance-ask">Connect</button>
+            </div>`
+        },
+        {
+          num: "07",
+          name: "Tool Chips",
+          category: "Feedback & Status",
+          tagline: "Code edits and tool calls as compact chips.",
+          what: "Summarizes background tool invocations (file writes, verification runs, diffs) into scannable inline badges.",
+          adaptation: "Represent automated QA checks, HL7/FHIR parser calls, or batch validation runs.",
+          demoHtml: `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <span class="pill-status s-green">✓ FHIR sync</span>
+              <span class="pill-status s-orange"><span class="status-dot dot-orange"></span>QA check</span>
+              <span class="cat-tag mono">panel.json +12</span>
+            </div>`
+        },
+        {
+          num: "08",
+          name: "Task Rows",
+          category: "Feedback & Status",
+          tagline: "Live agent task status — running, failed, completed.",
+          what: "Hierarchical row list showing parent jobs, subtask counts, and live progress indicators.",
+          adaptation: "Ideal for tracking specimen batch processing, courier manifests, or billing reconciliation.",
+          demoHtml: `
+            <div class="demo-row"><span>Batch #204 · 12/12 matched</span><span class="pill-status s-green">Completed</span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>`
+        },
+        {
+          num: "09",
+          name: "Task Plan",
+          category: "Agent Controls",
+          tagline: "Approve a plan, then watch the same card run it.",
+          what: "Unified plan-and-execute card supporting step statuses (Done, Working, To do) and mid-plan approvals.",
+          adaptation: "Model multi-step assay workflows or onboarding checklists with sign-off gates.",
+          demoHtml: `
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:0.75rem;">
+              <div><span class="status-dot dot-green"></span>1. Pull specimen history</div>
+              <div><span class="status-dot dot-orange"></span>2. Verify delta checks</div>
+              <div style="color:var(--subtle);">○ 3. Draft release summary</div>
+            </div>`
+        },
+        {
+          num: "10",
+          name: "Chat",
+          category: "Chat & Composer",
+          tagline: "Tabbed chat panel with reasoning replies and a composer.",
+          what: "Full conversational workspace supporting multiple context tabs and embedded reasoning summaries.",
+          adaptation: "Base layout for domain AI assistants such as provider support or clinical operations copilots.",
+          demoHtml: `
+            <div style="display:flex;gap:6px;">
+              <button class="tab-pill active" type="button" data-action="tab" data-target="tabNote" data-text="Showing chemistry panel context">Panels</button>
+              <button class="tab-pill" type="button" data-action="tab" data-target="tabNote" data-text="Showing reference protocol guidelines">Guidelines</button>
+            </div>
+            <div id="tabNote" style="font-size:0.75rem;color:var(--subtle);">Showing chemistry panel context</div>`
+        },
+        {
+          num: "11",
+          name: "Prompt Bar",
+          category: "Chat & Composer",
+          tagline: "Composer with @ sources, / commands, model picker, and dictation.",
+          what: "Rich input control in Rounded or Pill variants supporting mentions, slash actions, and voice input.",
+          adaptation: "Bind @ mentions to standard codes (CPT/LOINC) or protocols; restrict picker to approved models.",
+          demoHtml: `
+            <div class="demo-row" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 11px;">
+              <span style="color:var(--subtle);font-size:0.78rem;">Ask about @LOINC…<span class="cursor" aria-hidden="true"></span></span>
+              <span class="mono" style="font-size:0.68rem;color:var(--accent);">⌘↵</span>
+            </div>`
+        },
+        {
+          num: "12",
+          name: "Recommendation Card",
+          category: "Agent Controls",
+          tagline: "Agent suggestion with a confidence meter and actions.",
+          what: "Presents a primary recommendation, alternatives, confidence badge, and Accept / Alternatives buttons.",
+          adaptation: "Useful for reflex testing suggestions or inventory reorder proposals with visible confidence.",
+          demoHtml: `
+            <div class="demo-row"><span>Reflex test recommended</span><span class="pill-status s-green">High conf.</span></div>
+            <div class="progress-track"><div style="width:86%;height:100%;background:var(--green);border-radius:var(--radius-pill);"></div></div>`
+        },
+        {
+          num: "13",
+          name: "Context Cards",
+          category: "Data & Tables",
+          tagline: "Retrieved knowledge chunks with their sources.",
+          what: "Displays RAG/memory snippets with character counts, file badges (PDF, CSV), and origin titles.",
+          adaptation: "Show exact policy excerpts, specimen handling PDFs, or reference range tables.",
+          demoHtml: `
+            <div class="demo-row">
+              <span class="cat-tag mono">PDF</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Specimen_Handling_Guide.pdf</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--subtle);">290c</span>
+            </div>`
+        },
+        {
+          num: "14",
+          name: "Diff Table",
+          category: "Data & Tables",
+          tagline: "AI-proposed edits sweeping through tabular data.",
+          what: "Highlights proposed row additions/removals and lets users toggle individual changes before applying.",
+          adaptation: "High value for formulary updates, test catalog maintenance, or bulk metadata corrections.",
+          demoHtml: `
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div class="diff-row diff-rem" data-action="toggle-diff" role="button" tabindex="0"><span>− Panel 102-B (Legacy)</span><span>toggle</span></div>
+              <div class="diff-row diff-add" data-action="toggle-diff" role="button" tabindex="0"><span>+ Panel 102-C (Updated)</span><span>toggle</span></div>
+            </div>`
+        },
+        {
+          num: "15",
+          name: "Records Table",
+          category: "Data & Tables",
+          tagline: "CRM-style grid with tags, sorting, and relationship status.",
+          what: "Dense structured grid with category chips, timestamps, strength indicators, and summary calculations.",
+          adaptation: "Adapt for provider accounts, client clinics, diagnostic sites, or sample registries.",
+          demoHtml: `
+            <div class="demo-row" style="font-size:0.75rem;"><span><strong>Regional Lab</strong> · Clinical</span><span class="pill-status s-green">Active</span></div>
+            <div class="demo-row" style="font-size:0.74rem;color:var(--subtle);"><span>60 sites indexed</span><span class="mono">98.2% SLA</span></div>`
+        },
+        {
+          num: "16",
+          name: "Filter Table",
+          category: "Data & Tables",
+          tagline: "Status chips that reorganize live data.",
+          what: "Table paired with clickable status pills (All, To do, In Progress, Completed) showing live counts.",
+          adaptation: "Use for operational worklists (Pending, In Testing, Critical Review, Finalized).",
+          demoHtml: `
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="tab-pill active" type="button" data-action="tab" data-target="filterDemoNote" data-text="Showing all 5 worklist items">All (5)</button>
+              <button class="tab-pill" type="button" data-action="tab" data-target="filterDemoNote" data-text="Showing 2 items in testing">Testing (2)</button>
+              <button class="tab-pill" type="button" data-action="tab" data-target="filterDemoNote" data-text="Showing 1 finalized item">Done (1)</button>
+            </div>
+            <div id="filterDemoNote" style="font-size:0.74rem;color:var(--subtle);">Showing all 5 worklist items</div>`
+        },
+        {
+          num: "17",
+          name: "Sidebar Nav",
+          category: "Navigation & Workspace",
+          tagline: "Collapsible workspace and chat navigation with gliding hover states.",
+          what: "Organizes workspaces, primary links, and thread history with smooth hover transitions.",
+          adaptation: "Pair with your design system's approved open-source or custom icon library for consistent visual weight.",
+          demoHtml: `
+            <div class="demo-row">
+              <div class="nav-preview">
+                <div class="nav-rail" id="navRail">
+                  <div>◆ <span class="nav-label">Workspace</span></div>
+                  <div>◇ <span class="nav-label">Threads</span></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--subtle);">Adaptive rail</span>
+              </div>
+              <button class="mini-btn" type="button" data-action="toggle-rail">Collapse</button>
+            </div>`
+        },
+        {
+          num: "18",
+          name: "Search",
+          category: "Navigation & Workspace",
+          tagline: "Search interface primitive for AI-native workspaces.",
+          what: "Command-style search primitive for querying workspace items, records, and conversations.",
+          adaptation: "Connect to unified search across test menus, CPT/LOINC codes, and documentation.",
+          demoHtml: `
+            <div class="demo-row" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 10px;">
+              <span style="color:var(--subtle);font-size:0.78rem;">Search CPT / LOINC…</span>
+              <span class="mono" style="font-size:0.68rem;color:var(--subtle);">⌘K</span>
+            </div>`
+        },
+        {
+          num: "19",
+          name: "Flowchart",
+          category: "Data & Tables",
+          tagline: "Structured workflow diagram primitive.",
+          what: "Visualizes connected steps, branches, or agent execution paths.",
+          adaptation: "Use for diagnostic pathways, specimen routing, or escalation trees.",
+          demoHtml: `
+            <div class="demo-row" style="font-size:0.74rem;justify-content:center;gap:6px;">
+              <span class="cat-tag">Intake</span>
+              <span aria-hidden="true">→</span>
+              <span class="cat-tag">Assay</span>
+              <span aria-hidden="true">→</span>
+              <span class="cat-tag">Review</span>
+            </div>`
+        },
+        {
+          num: "20",
+          name: "Insight Cards",
+          category: "Data & Tables",
+          tagline: "Compact cards surfacing key findings and takeaways.",
+          what: "Presents synthesized analytics or AI-detected anomalies concisely.",
+          adaptation: "Surface turnaround-time (TAT) spikes, reagent shortages, or QA alerts.",
+          demoHtml: `
+            <div class="demo-row">
+              <span>Avg TAT improved 14%</span>
+              <span class="pill-status s-green mono">−18m</span>
+            </div>`
+        },
+        {
+          num: "21",
+          name: "Code Block",
+          category: "Navigation & Workspace",
+          tagline: "Syntax-formatted code and payload display.",
+          what: "Renders code, CLI commands, or structured API responses cleanly.",
+          adaptation: "Display HL7/FHIR JSON payloads, API snippets, or SQL audit queries.",
+          demoHtml: `
+            <div class="mono" style="font-size:0.73rem;color:var(--accent);overflow-x:auto;white-space:nowrap;">{ "status": "final", "code": "LOINC-718-7" }</div>`
+        },
+        {
+          num: "22",
+          name: "Fine-tune Card",
+          category: "Agent Controls",
+          tagline: "Control card for tuning agent parameters or behavior.",
+          what: "Adjusts model, tone, or threshold settings directly in context.",
+          adaptation: "Adapt for configuring alert thresholds, confidence cutoffs, or report verbosity.",
+          demoHtml: `
+            <div class="demo-row" style="font-size:0.75rem;">
+              <span>Confidence cutoff</span>
+              <span id="cutoffVal" class="mono" style="font-weight:600;">0.85</span>
+            </div>
+            <input class="range-slider" type="range" min="0.50" max="0.99" step="0.01" value="0.85" aria-label="Confidence cutoff threshold" data-action="cutoff">`
+        },
+        {
+          num: "23",
+          name: "Selection Actions",
+          category: "Navigation & Workspace",
+          tagline: "Contextual action bar triggered by text selection.",
+          what: "Applies AI actions (summarize, explain, rewrite) to highlighted text.",
+          adaptation: "Allow reviewers to highlight notes for quick translation, summarization, or citation lookup.",
+          demoHtml: `
+            <div class="demo-row" style="justify-content:center;gap:6px;">
+              <button class="tab-pill active" type="button" data-action="tab" data-target="selectionNote" data-text="Summary drafted from highlighted passage">Summarize</button>
+              <button class="tab-pill" type="button" data-action="tab" data-target="selectionNote" data-text="Plain-language explanation ready">Explain</button>
+              <button class="tab-pill" type="button" data-action="tab" data-target="selectionNote" data-text="2 matching protocol citations found">Cite</button>
+            </div>
+            <div id="selectionNote" style="font-size:0.73rem;color:var(--subtle);text-align:center;">Summary drafted from highlighted passage</div>`
+        },
+        {
+          num: "24",
+          name: "Agent Screen / Avatar / Credential Setup / Automation Sentence",
+          category: "Workspace & Setup",
+          tagline: "Extended workspace primitives for agent status, identity, auth, and rules.",
+          what: "Covers status framing (Agent Screen), identity badges (Agent Avatar), auth flows (Credential Setup), and plain-English rule builders (Automation Sentence).",
+          adaptation: "Use Credential Setup for SSO/API onboarding and Automation Sentence for configurable routing rules.",
+          demoHtml: `
+            <div class="demo-row">
+              <span>4 companion workspace primitives</span>
+              <span class="cat-tag mono">Suite</span>
+            </div>`
+        }
+      ];
+
+      const categories = ["All", ...new Set(components.map((c) => c.category))];
+      let activeCategory = "All";
+      let streamTimer = null;
+      let askIdx = 0;
+      const asks = [
+        "Connect LIS Feed · <strong>2 queued</strong>",
+        "Enable EHR Sync · <strong>1 queued</strong>",
+        "All integrations ready ✓"
+      ];
+
+      const filterBar = document.getElementById("filterBar");
+      const grid = document.getElementById("catalogGrid");
+      const searchInput = document.getElementById("search");
+      const resultCount = document.getElementById("resultCount");
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        categories.forEach((cat) => {
+          const count = cat === "All"
+            ? components.length
+            : components.filter((c) => c.category === cat).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.role = "tab";
+          btn.setAttribute("aria-selected", String(cat === activeCategory));
+          btn.className = "chip" + (cat === activeCategory ? " active" : "");
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            activeCategory = cat;
+            renderFilters();
+            renderGrid();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderGrid() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = components.filter((c) => {
+          const matchCat = activeCategory === "All" || c.category === activeCategory;
+          const matchQ = !q || [c.num, c.name, c.tagline, c.what, c.adaptation, c.category]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+          return matchCat && matchQ;
+        });
+
+        resultCount.textContent = `${filtered.length} of ${components.length} components`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div>No components match your current filter.</div>
+              <button class="mini-btn" type="button" data-action="reset-filters">Reset search &amp; filters</button>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((c) => `
+          <article class="component-card">
+            <div>
+              <div class="card-header">
+                <span class="num mono">${c.num}</span>
+                <span class="cat-tag">${c.category}</span>
+              </div>
+              <h2>${c.name}</h2>
+            </div>
+            <p class="tagline">${c.tagline}</p>
+            <div class="demo-stage">${c.demoHtml}</div>
+            <div class="section-block"><strong>What it does</strong>${c.what}</div>
+            <div class="adaptation-note"><strong>System Adaptation</strong>${c.adaptation}</div>
+          </article>
+        `).join("");
+      }
+
+      // Live elapsed timer for Loading State
+      let elapsed = 0;
+      setInterval(() => {
+        elapsed = elapsed >= 9.9 ? 0 : elapsed + 0.1;
+        const el = document.getElementById("loaderTimer");
+        if (el) el.textContent = elapsed.toFixed(1) + "s";
+      }, 100);
+
+      // Event delegation for interactive demos
+      grid.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-action]");
+        if (!target) return;
+        const action = target.getAttribute("data-action");
+
+        if (action === "toggle-trace") {
+          const trace = target.closest(".demo-stage").querySelector(".trace");
+          if (!trace) return;
+          const open = trace.style.display === "block";
+          trace.style.display = open ? "none" : "block";
+          target.textContent = open ? "Expand" : "Hide";
+        } else if (action === "replay-stream") {
+          const el = document.getElementById("streamTarget");
+          if (!el) return;
+          if (streamTimer) clearInterval(streamTimer);
+          const full = "Panel results align with baseline ranges; no critical delta flags detected.";
+          el.textContent = "";
+          let i = 0;
+          streamTimer = setInterval(() => {
+            el.textContent += full[i++] || "";
+            if (i >= full.length) {
+              clearInterval(streamTimer);
+              streamTimer = null;
+            }
+          }, 26);
+        } else if (action === "approve") {
+          const el = document.getElementById("approvalState");
+          if (el) el.textContent = target.getAttribute("data-msg") || "";
+        } else if (action === "re-request") {
+          const lbl = document.getElementById("expLabel");
+          if (!lbl) return;
+          const sent = target.textContent === "Sent";
+          if (sent) {
+            lbl.innerHTML = '<span class="status-dot dot-red"></span>Timed out at 2:41 PM';
+            target.textContent = "Ask again";
+          } else {
+            lbl.innerHTML = '<span class="status-dot dot-orange"></span>Waiting for approval…';
+            target.textContent = "Sent";
+          }
+        } else if (action === "advance-ask") {
+          askIdx = (askIdx + 1) % asks.length;
+          const el = document.getElementById("askQueue");
+          if (el) el.innerHTML = asks[askIdx];
+        } else if (action === "tab") {
+          const group = target.parentElement;
+          group.querySelectorAll(".tab-pill").forEach((b) => b.classList.remove("active"));
+          target.classList.add("active");
+          const noteId = target.getAttribute("data-target");
+          const note = noteId ? document.getElementById(noteId) : null;
+          if (note) note.textContent = target.getAttribute("data-text") || "";
+        } else if (action === "toggle-diff") {
+          target.classList.toggle("off");
+        } else if (action === "toggle-rail") {
+          const rail = document.getElementById("navRail");
+          if (!rail) return;
+          const collapsed = rail.classList.toggle("collapsed");
+          target.textContent = collapsed ? "Expand" : "Collapse";
+        } else if (action === "reset-filters") {
+          searchInput.value = "";
+          activeCategory = "All";
+          renderFilters();
+          renderGrid();
+        }
+      });
+
+      grid.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const target = event.target.closest('[data-action="toggle-diff"]');
+        if (!target) return;
+        event.preventDefault();
+        target.classList.toggle("off");
+      });
+
+      grid.addEventListener("input", (event) => {
+        const target = event.target;
+        if (target.getAttribute("data-action") === "cutoff") {
+          const val = document.getElementById("cutoffVal");
+          if (val) val.textContent = Number(target.value).toFixed(2);
+        }
+      });
+
+      searchInput.addEventListener("input", renderGrid);
+
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
