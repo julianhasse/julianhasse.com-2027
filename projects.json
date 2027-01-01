@@ -1,13 +1,16 @@
 [
   {
     "title": "AI-Native UI Components",
-    "meta": "Design Systems · 24 Components",
+    "tag": "AI · SYSTEMS",
+    "featured": true,
+    "meta": "24 Components · Live Catalog",
     "summary": "Interactive catalog of 24 AI-native UI primitives—covering agent feedback, human-in-the-loop approvals, streaming chat, and structured data workflows.",
     "url": "projects/ai-native-ui-components.html",
     "locked": false
   },
   {
     "title": "IRS Direct File",
+    "tag": "GOVTECH",
     "meta": "U.S. Digital Service · 2022–2024",
     "summary": "Product and service design with the U.S. Digital Service to simplify free, direct federal tax filing for the public.",
     "url": "projects/irs-direct-file.html",
@@ -15,6 +18,7 @@
   },
   {
     "title": "Enhanced Reporting",
+    "tag": "HEALTHCARE",
     "meta": "Labcorp · Oct 2020",
     "summary": "UX and product design for enhanced clinical reporting workflows at Labcorp.",
     "url": "projects/enhanced-reporting.html",
@@ -22,6 +26,7 @@
   },
   {
     "title": "Verizon Style Guide for Mobile Apps",
+    "tag": "DESIGN SYSTEM",
     "meta": "Verizon · 2018",
     "summary": "Audited 500+ brand assets and built Verizon’s Mobile Design System, token architecture, iconography, and UI guidelines.",
     "url": "projects/verizon-style-guide.html",
@@ -29,7 +34,8 @@
   },
   {
     "title": "Vibe Coding My Own DNA",
-    "meta": "Substack · experiment",
+    "tag": "EXPERIMENT",
+    "meta": "Substack · Jan 2026",
     "summary": "Exploring personal genomics by inspecting raw DNA data with AI-assisted coding tools.",
     "url": "https://julianhasse.substack.com/p/vibe-coding-my-own-dna",
     "locked": false

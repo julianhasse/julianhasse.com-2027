@@ -6,65 +6,28 @@
   <title>AI-Native UI Components — Julian Hasse</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta name="description" content="AI-Native UI Components — an interactive catalog of 24 AI interface primitives covering feedback states, human-in-the-loop controls, streaming chat, and structured data workflows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../styles.css">
   <style>
     :root {
       --cat-measure: 1120px;
-      --surface: #ffffff;
-      --surface-muted: #f6f6f6;
-      --border-strong: #d4d4d4;
-      --accent: #0057b8;
-      --accent-soft: #eef4fc;
-      --green: #15803d;
-      --green-soft: #dcfce7;
-      --orange: #c2410c;
-      --orange-soft: #ffedd5;
-      --red: #b91c1c;
-      --red-soft: #fee2e2;
-      --radius-chip: 5px;
-      --radius-control: 6px;
-      --radius-card: 8px;
-      --radius-pill: 9999px;
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.025);
-      --shadow-raised: 0 6px 20px rgba(0, 0, 0, 0.07);
+      --radius-chip: 2px;
+      --radius-control: 2px;
+      --radius-card: 2px;
+      --radius-pill: 2px;
+      --shadow-card: none;
+      --shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --surface: #161616;
-        --surface-muted: #1d1d1d;
-        --border-strong: #363636;
-        --accent: #60a5fa;
-        --accent-soft: rgba(59, 130, 246, 0.14);
-        --green: #4ade80;
-        --green-soft: rgba(34, 197, 94, 0.15);
-        --orange: #fb923c;
-        --orange-soft: rgba(249, 115, 22, 0.15);
-        --red: #f87171;
-        --red-soft: rgba(239, 68, 68, 0.15);
-        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
-        --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.4);
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --surface: #161616;
-      --surface-muted: #1d1d1d;
-      --border-strong: #363636;
-      --accent: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --green: #4ade80;
-      --green-soft: rgba(34, 197, 94, 0.15);
-      --orange: #fb923c;
-      --orange-soft: rgba(249, 115, 22, 0.15);
-      --red: #f87171;
-      --red-soft: rgba(239, 68, 68, 0.15);
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
-      --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.4);
+    :root[data-theme="light"] {
+      --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
     .catalog-header .header-inner,
-    .catalog-page {
+    .catalog-page,
+    body[data-page="ai-native-ui-components"] .tui-statusbar-inner {
       max-width: var(--cat-measure);
     }
 
@@ -329,7 +292,7 @@
 
     .mini-btn.primary {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-contrast);
       border-color: var(--accent);
     }
 
@@ -548,12 +511,21 @@
     }
   </style>
 </head>
-<body>
+<body data-page="ai-native-ui-components">
   <header class="site-header case-header catalog-header">
     <div class="header-inner">
-      <a class="case-back" href="../index.html#projects">← julianhasse.com</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      <a class="site-brand" href="../index.html#projects">
+        <span class="brand-prompt" aria-hidden="true">←</span>
+        <span class="brand-path">julianhasse<span class="brand-sep">/</span>projects<span class="brand-sep">/</span>ai-native-ui</span>
+      </a>
+      <div class="header-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command palette" title="Command palette (⌘K or /)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme (t)">◐</button>
+      </div>
     </div>
+    <div class="read-progress" aria-hidden="true"></div>
   </header>
 
   <div class="page catalog-page">
@@ -597,9 +569,7 @@
 
     <footer class="site-footer">
       <div class="footer-left">
-        <span>© 2027 Julian Hasse</span>
-        <span class="sep">·</span>
-        <a href="../index.html#projects">back to projects</a>
+        <span>© 2027 - Julian Hasse</span>
       </div>
     </footer>
   </div>

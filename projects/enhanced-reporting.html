@@ -6,14 +6,26 @@
   <title>Labcorp Enhanced Reporting — Julian Hasse</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta name="description" content="Labcorp Enhanced Reporting — UX case study by Julian Hasse covering laboratory report redesign, data visualization, design systems, and WCAG 2.1 accessibility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body data-page="enhanced-reporting">
   <header class="site-header case-header">
     <div class="header-inner">
-      <a class="case-back" href="../index.html#projects">← julianhasse.com</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      <a class="site-brand" href="../index.html#projects">
+        <span class="brand-prompt" aria-hidden="true">←</span>
+        <span class="brand-path">julianhasse<span class="brand-sep">/</span>projects<span class="brand-sep">/</span>enhanced-reporting</span>
+      </a>
+      <div class="header-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command palette" title="Command palette (⌘K or /)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme (t)">◐</button>
+      </div>
     </div>
+    <div class="read-progress" aria-hidden="true"></div>
   </header>
 
   <div class="page case-page">
@@ -238,9 +250,7 @@
 
     <footer class="site-footer">
       <div class="footer-left">
-        <span>© 2027 Julian Hasse</span>
-        <span class="sep">·</span>
-        <a href="../index.html#projects">back to projects</a>
+        <span>© 2027 - Julian Hasse</span>
       </div>
     </footer>
   </div>

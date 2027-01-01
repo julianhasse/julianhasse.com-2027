@@ -3,132 +3,219 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Julian Hasse — Designer</title>
+  <title>Julian Hasse — Creative Technologist &amp; Designer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Personal website of Julian Hasse: product design, healthcare UX, AI experiments, and writing from The MicroScope.">
+  <meta name="description" content="Personal website of Julian Hasse: product design, healthcare UX, AI-native interfaces, and writing from The MicroScope.">
   <meta property="og:title" content="Julian Hasse">
   <meta property="og:description" content="Creative technologist working at the intersection of design + intelligence.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://julianhasse.com/">
   <link rel="alternate" type="application/rss+xml" title="The MicroScope by Julian Hasse" href="https://julianhasse.substack.com/feed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-title" href="#about">Julian Hasse</a>
+      <a class="site-brand" href="#about" aria-label="Julian Hasse home">
+        <span class="brand-prompt" aria-hidden="true">❯</span>
+        <span class="brand-path">julianhasse</span>
+      </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#about">about</a>
-        <a href="#writing">writing</a>
-        <a href="#projects">projects</a>
-        <a href="#experience">experience</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+        <a href="#about"><span class="nav-idx">01</span>about</a>
+        <a href="#writing"><span class="nav-idx">02</span>writing</a>
+        <a href="#projects"><span class="nav-idx">03</span>projects</a>
+        <a href="#experience"><span class="nav-idx">04</span>experience</a>
       </nav>
+      <div class="header-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command palette" title="Command palette (⌘K or /)">
+          <span>⌘K</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme (t)">◐</button>
+      </div>
     </div>
   </header>
 
   <div class="page">
     <main>
       <section id="about" class="section about">
-        <h1 class="intro-heading">
-          Creative technologist working at the intersection of
-          <em>design</em> + <em>intelligence</em>.
-        </h1>
-        <p>
-          Originally from Buenos Aires and now based in North Carolina, I have over
-          20 years of experience designing product ecosystems, design systems, and
-          public-facing digital services. Currently, I'm a Lead UX Designer at
-          <strong>Labcorp</strong>, leading design and user experience for
-          Diagnostic Assistant and EHR-related products. Previously, I served with
-          the <strong>U.S. Digital Service</strong> at the White House.
-        </p>
-        <p>
-          I write <a href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">The MicroScope</a>,
-          a newsletter on AI, quantum breakthroughs, and healthcare innovation.
-        </p>
-        <p class="quick-links">
-          <a href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">substack ↗</a>
-          <a href="https://www.linkedin.com/in/julianhasse/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-          <a href="mailto:info@julianhasse.com?subject=Message%20from%20julianhasse.com">email</a>
-        </p>
+        <div class="tui-frame">
+          <div class="tui-frame-bar">
+            <span class="frame-title">
+              <span class="mini-matrix" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </span>
+              <span>SESSION // JULIAN HASSE</span>
+            </span>
+            <span class="live-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Chapel Hill, NC</span>
+              <svg class="flag-icon" width="15" height="10" viewBox="0 0 15 10" aria-hidden="true" focusable="false">
+                <rect width="15" height="10" rx="1" fill="#b91c1c"/>
+                <rect y="1.43" width="15" height="1.43" fill="#f8fafc"/>
+                <rect y="4.29" width="15" height="1.43" fill="#f8fafc"/>
+                <rect y="7.14" width="15" height="1.43" fill="#f8fafc"/>
+                <rect width="6.5" height="5.71" fill="#1e3a8a"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="tui-frame-body">
+            <h1 class="intro-heading">
+              Creative technologist working at the intersection of
+              <em>design</em> + <em>intelligence</em>.
+            </h1>
+            <p>
+              Originally from Buenos Aires and now based in North Carolina, I have over
+              20 years of experience designing product ecosystems, design systems, and
+              public-facing digital services. Currently, I'm a Lead UX Designer at
+              <strong>Labcorp</strong>, leading design and user experience for
+              Diagnostic Assistant and EHR-related products. Previously, I served with
+              the <strong>U.S. Digital Service</strong> at the White House.
+            </p>
+            <p>
+              I write <a href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">The MicroScope</a>,
+              a newsletter on AI, quantum breakthroughs, and healthcare innovation.
+            </p>
+
+            <div class="quick-links">
+              <a class="tui-action" href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">substack ↗</a>
+              <a class="tui-action" href="https://www.linkedin.com/in/julianhasse/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+              <a class="tui-action" href="mailto:info@julianhasse.com?subject=Message%20from%20julianhasse.com">email ✉</a>
+              <button class="tui-action tui-action-accent" type="button" data-open-cmd>ask / command [⌘K]</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline AI Portfolio Inquiry Bar -->
+        <div class="ai-prompt-panel" aria-label="Portfolio AI inquiry">
+          <form id="ai-prompt-form" class="ai-prompt-form" autocomplete="off">
+            <span class="prompt-sigil" aria-hidden="true">❯</span>
+            <label for="ai-prompt-input" class="sr-only">Ask about Julian's work or type a slash command</label>
+            <input
+              id="ai-prompt-input"
+              class="ai-prompt-input"
+              type="text"
+              placeholder="Ask about Julian's work, or type /projects, /components, /theme…"
+              spellcheck="false"
+            >
+            <button class="ai-prompt-submit" type="submit">run ↵</button>
+          </form>
+
+          <div class="ai-suggestions" aria-label="Suggested prompts">
+            <span class="ai-suggestions-label">try:</span>
+            <button class="ai-chip" type="button" data-prompt="Summarize Julian's healthcare and clinical AI work">healthcare + AI</button>
+            <button class="ai-chip" type="button" data-prompt="What did Julian build at the White House with USDS?">USDS / Direct File</button>
+            <button class="ai-chip" type="button" data-prompt="Tell me about the 24 AI-Native UI Components">AI UI components</button>
+            <button class="ai-chip" type="button" data-prompt="What does Julian write about in The MicroScope?">The MicroScope</button>
+          </div>
+
+          <div id="ai-response" class="ai-response" hidden aria-live="polite"></div>
+        </div>
       </section>
 
       <section id="writing" class="section">
         <div class="section-header">
-          <h2>Writing</h2>
-          <a class="section-link" href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">
-            all on substack ↗
-          </a>
+          <div class="section-title-group">
+            <span class="section-index">[02]</span>
+            <h2>Writing</h2>
+          </div>
+          <div class="section-header-right">
+            <span id="rss-telemetry" class="rss-telemetry" data-state="loading">
+              <span id="rss-status-text">◌ rss.sync · connecting…</span>
+              <button id="rss-refresh" class="rss-refresh-btn" type="button" title="Refresh Substack feed" aria-label="Refresh Substack feed">↻</button>
+            </span>
+            <a class="section-link" href="https://julianhasse.substack.com/" target="_blank" rel="noopener noreferrer">
+              all on substack ↗
+            </a>
+          </div>
         </div>
         <p class="section-note">
-          Latest articles from <em>The MicroScope</em>. Automatically synced from Substack.
+          Latest dispatches from <em>The MicroScope</em> on AI inquiry, clinical systems, and frontier tech.
         </p>
         <ul id="articles-list" class="item-list" aria-live="polite">
-          <li class="list-status">Loading latest articles…</li>
+          <li class="list-status">◌ Syncing latest articles from Substack…</li>
         </ul>
       </section>
 
       <section id="projects" class="section">
         <div class="section-header">
-          <h2>Projects</h2>
-          <span class="section-meta">selected work</span>
+          <div class="section-title-group">
+            <span class="section-index">[03]</span>
+            <h2>Projects</h2>
+          </div>
+          <div class="section-header-right">
+            <span id="projects-count" class="section-meta">05 selected</span>
+          </div>
         </div>
         <ul id="projects-list" class="item-list projects-list" aria-live="polite">
-          <li class="list-status">Loading projects…</li>
+          <li class="list-status">◌ Loading selected projects…</li>
         </ul>
       </section>
 
       <section id="experience" class="section">
         <div class="section-header">
-          <h2>Experience</h2>
-          <span class="section-meta">overview</span>
+          <div class="section-title-group">
+            <span class="section-index">[04]</span>
+            <h2>Experience</h2>
+          </div>
+          <span class="section-meta">git log --career</span>
         </div>
         <ul class="experience-list">
-          <li class="exp-item">
+          <li class="exp-item is-current">
+            <span class="exp-node" aria-hidden="true">●</span>
             <span class="exp-period">2024–Present</span>
             <div class="exp-body">
               <div class="exp-role">Lead UI/UX Designer</div>
-              <div class="exp-org">Labcorp · Chapel Hill, NC</div>
+              <div class="exp-org">@labcorp · Chapel Hill, NC</div>
               <p class="item-desc">
                 End-to-end UX and product design for Diagnostic Assistant applications integrated into EMRs.
               </p>
             </div>
           </li>
           <li class="exp-item">
+            <span class="exp-node" aria-hidden="true">○</span>
             <span class="exp-period">2022–2024</span>
             <div class="exp-body">
               <div class="exp-role">Digital Services Expert</div>
-              <div class="exp-org">U.S. Digital Service · The White House, Washington, DC</div>
+              <div class="exp-org">@usds · The White House, Washington, DC</div>
               <p class="item-desc">
                 Worked across federal agencies on public-facing services and user-centered digital transformation.
               </p>
             </div>
           </li>
           <li class="exp-item">
+            <span class="exp-node" aria-hidden="true">○</span>
             <span class="exp-period">2019–2022</span>
             <div class="exp-body">
               <div class="exp-role">Senior UX Designer</div>
-              <div class="exp-org">Labcorp · Burlington, NC</div>
+              <div class="exp-org">@labcorp · Burlington, NC</div>
               <p class="item-desc">
                 Led UX research, design-system curation, information architecture, and prototyping across payer, patient, and link products.
               </p>
             </div>
           </li>
           <li class="exp-item">
+            <span class="exp-node" aria-hidden="true">○</span>
             <span class="exp-period">2018–2019</span>
             <div class="exp-body">
               <div class="exp-role">Senior UX Designer</div>
-              <div class="exp-org">Verizon · Cary, NC</div>
+              <div class="exp-org">@verizon · Cary, NC</div>
               <p class="item-desc">
                 Created design systems and designed enterprise mobile applications spanning UX research, information architecture, wireframing, and prototyping.
               </p>
             </div>
           </li>
           <li class="exp-item">
+            <span class="exp-node" aria-hidden="true">○</span>
             <span class="exp-period">Earlier</span>
             <div class="exp-body">
               <div class="exp-role">Designer, Developer &amp; CTO</div>
-              <div class="exp-org">Argentina</div>
+              <div class="exp-org">@argentina · Buenos Aires</div>
               <p class="item-desc">
                 Over a decade building web platforms across design, front-end engineering, and technical leadership—including serving as CTO for an e-commerce retail venture and directing multimedia teams and websites for América TV, El Cronista, Aeropuertos Argentina 2000, Revista Apertura, and Radio América.
               </p>
@@ -140,9 +227,7 @@
 
     <footer class="site-footer">
       <div class="footer-left">
-        <span>© 2027 Julian Hasse</span>
-        <span class="sep">·</span>
-        <a href="https://julianhasse.substack.com/feed" target="_blank" rel="noopener noreferrer">RSS</a>
+        <span>© 2027 - Julian Hasse</span>
       </div>
     </footer>
   </div>
