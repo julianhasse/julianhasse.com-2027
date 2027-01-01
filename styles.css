@@ -52,13 +52,13 @@
   --border-strong: #c2c2b8;
   --hover-bg: #efefea;
   --link-line: #c4c4ba;
-  --link-line-hover: #168000;
+  --link-line-hover: #92400e;
 
-  --accent: #168000;
-  --accent-strong: #116600;
+  --accent: #92400e;
+  --accent-strong: #78350f;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(22, 128, 0, 0.09);
-  --accent-border: rgba(22, 128, 0, 0.32);
+  --accent-soft: rgba(146, 64, 14, 0.09);
+  --accent-border: rgba(146, 64, 14, 0.32);
 
   --green: #15803d;
   --green-soft: #dcfce7;
@@ -467,13 +467,6 @@ a:hover {
   animation: tui-pulse 2.2s infinite ease-in-out;
 }
 
-.flag-icon {
-  display: inline-block;
-  flex-shrink: 0;
-  border-radius: 1px;
-  opacity: 0.9;
-}
-
 .tui-frame-body {
   padding: 1.35rem 1.25rem 1.2rem;
 }
@@ -492,6 +485,10 @@ a:hover {
   font-style: italic;
   font-weight: 400;
   color: var(--accent);
+}
+
+.intro-phrase {
+  white-space: nowrap;
 }
 
 .tui-cursor {

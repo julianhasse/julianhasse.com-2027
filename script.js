@@ -67,7 +67,6 @@
     {
       title: "AI-Native UI Components",
       tag: "AI · SYSTEMS",
-      featured: true,
       meta: "24 Components · Live Catalog",
       summary:
         "Interactive catalog of 24 AI-native UI primitives—covering agent feedback, human-in-the-loop approvals, streaming chat, and structured data workflows.",
